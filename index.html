@@ -98,6 +98,41 @@
       visibility: hidden;
       pointer-events: none;
     }
+  
+    /* Birthday 2026 entry: isolated from resident/authentication code. */
+    #birthday2026Banner[hidden] { display: none !important; }
+    #birthday2026Banner {
+      position: fixed; inset: 0 0 auto; height: 64px; z-index: 20;
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      padding: 6px 52px 6px 16px; color: #fff6e8;
+      background: linear-gradient(110deg, #38203f, #6b3768);
+      border-bottom: 1px solid #c7a565;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+    #birthday2026Banner a {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      color: inherit; text-decoration: none; min-height: 44px;
+    }
+    #birthday2026Banner strong { font-size: 16px; letter-spacing: .04em; }
+    #birthday2026Banner span { font-size: 14px; }
+    #birthday2026Banner .birthday2026-link {
+      border: 1px solid #d5b77b; padding: 5px 12px; border-radius: 4px;
+      white-space: nowrap;
+    }
+    #birthday2026Banner button {
+      position: absolute; right: 10px; top: 10px; width: 42px; height: 42px;
+      border: 0; background: transparent; color: white; font-size: 24px; cursor: pointer;
+    }
+    #birthday2026Banner :focus-visible { outline: 2px solid #f1ce85; outline-offset: 3px; }
+    body.birthday2026-active #villagePortal { top: 64px; height: calc(100% - 64px); }
+    body:has(#villagePortal.village-frame-hidden) #birthday2026Banner { display: none; }
+    @media (max-width: 600px) {
+      #birthday2026Banner a { flex-wrap: wrap; gap: 0 10px; line-height: 1.5; }
+      #birthday2026Banner strong { font-size: 14px; }
+      #birthday2026Banner span { font-size: 12px; }
+      #birthday2026Banner .birthday2026-link { font-size: 12px; padding: 3px 9px; }
+    }
+
   </style>
 </head>
 
@@ -1080,6 +1115,29 @@
 
       }
 
+    })();
+  </script>
+
+
+  <aside id="birthday2026Banner" aria-label="齋藤村長 生誕祭のご案内" hidden>
+    <a href="https://saito-birthday-2026.chiro-len2.chatgpt.site" target="_blank" rel="noopener">
+      <strong>12/30 齋藤村長 生誕祭</strong>
+      <span>4つの企画と応募受付</span>
+      <span class="birthday2026-link">特設ページを見る</span>
+    </a>
+    <button type="button" aria-label="生誕祭の案内を閉じる">×</button>
+  </aside>
+  <script>
+    (function () {
+      var banner = document.getElementById("birthday2026Banner");
+      if (Date.now() < Date.parse("2026-12-31T00:00:00+09:00")) {
+        banner.hidden = false;
+        document.body.classList.add("birthday2026-active");
+      }
+      banner.querySelector("button").addEventListener("click", function () {
+        banner.hidden = true;
+        document.body.classList.remove("birthday2026-active");
+      });
     })();
   </script>
 
